@@ -15,7 +15,8 @@
     "build": "npm run build --workspace @fso/phonebook",
     "test:workspaces": "npm run test --workspaces --if-present",
     "test": "node scripts/with-test-db.mjs npm run test:workspaces",
-    "verify": "node verify.mjs"
+    "verify": "node verify.mjs",
+    "verify:production": "node scripts/verify-production.mjs"
   },
   "engines": {
     "node": ">=20"

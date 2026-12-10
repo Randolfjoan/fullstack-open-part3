@@ -27,9 +27,15 @@ export function createApp() {
 
   app.use(cors())
   app.use(express.json())
-  // 3.7 y 3.8: registro de peticiones.
-  app.use(morgan(':method :url :status :response-time ms - :res[content-type] :body'))
 
+  // The health check of the container and of the deployment (3.21): it does
+  // not touch the database, so it answers even when the database is slow.
+  app.get('/healthz', (_req, res) => {
+    res.json({ status: 'ok' })
+  })
+
+  // 3.7 and 3.8: the log of the requests, with the body of the POST.
+  app.use(morgan(':method :url :status :response-time ms - :res[content-type] :body'))
   // 3.2: the time of the request and the number of entries in the phonebook.
   app.get('/info', async (req, res, next) => {
     try {

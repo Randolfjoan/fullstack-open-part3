@@ -209,6 +209,22 @@ system: plain CSS, because the course does not introduce a CSS framework.
 - **Accessible by default.** Visible focus rings, labels bound to their inputs
   and `prefers-reduced-motion` support.
 
+## Deploying the backend (3.21)
+
+The backend is deployed to production with the database in the cloud. The
+frontend is not deployed in this part.
+
+- `Dockerfile.backend` - the production image with the backend only.
+- `railway.json` and `fly.toml` - the configuration of the providers.
+- `scripts/verify-production.mjs` - the proof that the production image really
+  answers: it starts it with a MongoDB and probes the endpoints.
+- `docs/DEPLOYMENT.md` - the steps, variable by variable.
+
+The deployment itself needs the account of the provider and the connection
+string of the cloud database, so it is not part of the automated verification:
+what the repository certifies is that the image that goes to production is
+built, runs as a non root user and answers.
+
 ## License and credits
 
 Course material: Full Stack Open, University of Helsinki (Creative Commons

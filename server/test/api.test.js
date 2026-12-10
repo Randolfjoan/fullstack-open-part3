@@ -25,6 +25,12 @@ beforeEach(async () => {
 const arto = { name: 'Arto Hellas', number: '09-1234567' }
 
 describe('Phonebook API on MongoDB (3.13 to 3.20)', () => {
+  it('GET /healthz answers 200 (the health check of the container)', async () => {
+    const res = await request(app).get('/healthz')
+    expect(res.status).toBe(200)
+    expect(res.body.status).toBe('ok')
+  })
+
   it('GET /api/persons returns the empty list at the start', async () => {
     const res = await request(app).get('/api/persons')
     expect(res.status).toBe(200)
