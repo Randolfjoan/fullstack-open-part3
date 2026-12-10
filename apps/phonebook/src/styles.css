@@ -210,3 +210,57 @@ tr:last-child td { border-block-end: 0; }
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ---------------------------------------------------------------- shared v2 */
+
+/* Secondary text: the author of a blog, a hint, a caption. */
+.muted { color: var(--muted); }
+
+/* Elements that have to stay on the same line (a button and its label). */
+.inline { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* A link that looks like a link and behaves like one. */
+.link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.link:hover { text-decoration: underline; }
+.link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius);
+}
+
+/* The navigation bar of the application (5.30). */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.nav a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nav a:hover { text-decoration: underline; }
+
+/* The display of a single item, for instance one blog (5.31). */
+.detail { display: flex; flex-direction: column; gap: var(--space-2); }
+.detail h2 { font-size: var(--step-1); }
+
+/* A small label. */
+.badge {
+  display: inline-block;
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--step--1);
+  font-weight: 600;
+}
