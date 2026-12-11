@@ -72,3 +72,45 @@ curl -sSf https://<your-app>.up.railway.app/healthz
 curl -sSf https://<your-app>.up.railway.app/info
 curl -sSf https://<your-app>.up.railway.app/api/persons
 ```
+
+
+## The deployment of this delivery
+
+The backend of this delivery is deployed and verified. The public URL is:
+
+- <https://fso-part3-tvacdju5na-uc.a.run.app>
+
+What is deployed is the image built from `Dockerfile.backend` (the backend and
+the production build of the frontend, a single process), running on **Google
+Cloud Run** in the project `proyecto-de-prueba-412015`, with a **MongoDB 7**
+container as a sidecar of the same revision.
+
+### How it differs from the exercise, and why
+
+- **The provider is not Fly.io or Render.** The exercise names those two, and
+  the configuration of both (`fly.toml`, `railway.json`) is in the repository.
+  This delivery was deployed to Cloud Run because that is the Google
+  infrastructure the owner authorised. The substance of the exercise (the
+  backend in production, the database in the cloud, verified there) is the
+  same.
+- **The database is not MongoDB Atlas.** Exercise 3.12 asks for an Atlas
+  cluster, and that one still needs the account of the owner. The deployment
+  runs a real MongoDB, but as a sidecar of the same revision, so **its data is
+  ephemeral**: it is lost when the instance is recycled, and the service is
+  scaled to zero when nobody uses it. To move to Atlas only `MONGODB_URI`
+  changes.
+- **`/healthz` is answered by the platform.** The edge of Cloud Run answers
+  that path itself, before the request reaches the application, so the public
+  health check of this deployment is `/health`. The container keeps probing
+  `/healthz` from inside, where it does arrive.
+
+### The proof of the deployment
+
+```bash
+node scripts/verify-deployment.mjs https://fso-part3-tvacdju5na-uc.a.run.app
+```
+
+It probes `/health`, `/info` (which counts the entries of the database),
+`/api/persons`, the served frontend and its bundle, and it runs a write cycle:
+it creates a person, reads it back and deletes it. It exits 0 only if every
+probe passes.

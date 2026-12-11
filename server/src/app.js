@@ -30,7 +30,12 @@ export function createApp() {
 
   // The health check of the container and of the deployment (3.21): it does
   // not touch the database, so it answers even when the database is slow.
-  app.get('/healthz', (_req, res) => {
+  //
+  // Two paths on purpose: "/healthz" is the one the container probes from
+  // inside, and "/health" is the one that survives the edge of a managed
+  // platform, which answers "/healthz" itself before the request reaches
+  // the application.
+  app.get(['/healthz', '/health'], (_req, res) => {
     res.json({ status: 'ok' })
   })
 
@@ -52,12 +57,15 @@ export function createApp() {
   app.use('/api/persons', createPersonsRouter())
 
   // 3.11 and 3.21: the built frontend is served by the backend itself.
+  //
+  // There is no fallback route for the client side here, and that is on
+  // purpose: the frontend of this part is a single page without client side
+  // routes, so every path that is not the application itself is a route that
+  // does not exist, and the exercise asks it to answer 404 (3.14). The routed
+  // blogs of part 5 are the ones that need the fallback, and their backend
+  // has it.
   if (fs.existsSync(FRONTEND_DIST)) {
     app.use(express.static(FRONTEND_DIST))
-    app.get('/{*splat}', (req, res, next) => {
-      if (req.path.startsWith('/api/')) return next()
-      return res.sendFile(path.join(FRONTEND_DIST, 'index.html'))
-    })
   }
 
   app.use(notFound)

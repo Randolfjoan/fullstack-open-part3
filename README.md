@@ -164,16 +164,15 @@ So for this part:
 ### What still needs a human account
 
 Two exercises of this part are about deploying to the internet (3.10, 3.11 and
-3.21) and one is about creating a MongoDB Atlas cluster (3.12). Those need
-accounts and credentials that belong to the owner, so the code for them is
-delivered and documented here, but the accounts themselves are not:
+3.21) and one is about creating a MongoDB Atlas cluster (3.12).
 
-- **3.10 / 3.11 / 3.21**: the repository ships a `Dockerfile` and a
-  `docker-compose.yml` that run the backend with a database, which is what a
-  cloud deployment of the backend looks like. To publish it, the owner
-  deploys the backend (only the backend, as the exercise insists) with the
-  `MONGODB_URI` of the production database and adds the public URL to the
-  README.
+- **3.10 / 3.11 / 3.21**: the backend **is deployed** and verified at
+  <https://fso-part3-tvacdju5na-uc.a.run.app> (Google Cloud Run, with a real
+  MongoDB). The repository also ships a `Dockerfile`, a `docker-compose.yml`,
+  `railway.json` and `fly.toml` that run the backend with a database, which is
+  what the same deployment looks like on the providers the exercise names.
+  `docs/DEPLOYMENT.md` says exactly how the published one differs from the
+  literal statement of the exercise.
 - **3.12**: `server/mongo.js` is the command line tool the exercise asks for.
   It expects the MongoDB Atlas connection string; `MONGODB_URI` can be used
   instead of the password argument when the URI is already complete.
@@ -221,9 +220,11 @@ frontend is not deployed in this part.
 - `docs/DEPLOYMENT.md` - the steps, variable by variable.
 
 The deployment itself needs the account of the provider and the connection
-string of the cloud database, so it is not part of the automated verification:
-what the repository certifies is that the image that goes to production is
-built, runs as a non root user and answers.
+string of the cloud database, so it is not part of the local verification: what
+the repository certifies locally is that the image that goes to production is
+built, runs as a non root user and answers. The published deployment is
+verified separately by `scripts/verify-deployment.mjs`, against the public
+URL.
 
 ## License and credits
 

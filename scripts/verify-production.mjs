@@ -46,6 +46,34 @@ async function probe(label, url) {
     throw new Error(`${label} -> ${url} does not answer 200`)
   }
   console.log(green(`OK: ${label} -> ${url} (${res.status})`))
+  return res
+}
+
+// 3.21 asks for the "full stack" version: the deployed backend serves the
+// production build of the frontend too. A probe of the API alone would pass
+// even if the image carried no frontend at all, so this one checks that the
+// root really answers with the built application.
+async function probeFrontend(url) {
+  const res = await waitForHttp(url)
+  if (!res) {
+    throw new Error(`frontend -> ${url} does not answer 200`)
+  }
+  const body = await res.text()
+  if (!/<div id="root">/.test(body)) {
+    throw new Error(`frontend -> ${url} did not answer the built application`)
+  }
+  const asset = body.match(/src="([^"]*assets\/[^"]+\.js)"/)
+  if (!asset) {
+    throw new Error(`frontend -> ${url} did not reference the built bundle`)
+  }
+  // The build uses base './', so the reference can be relative: it is resolved
+  // against the URL that answered, exactly as the browser would.
+  const assetUrl = new URL(asset[1], url).toString()
+  const assetRes = await waitForHttp(assetUrl)
+  if (!assetRes) {
+    throw new Error(`frontend asset -> ${assetUrl} does not answer 200`)
+  }
+  console.log(green(`OK: frontend -> ${url} (${res.status}) and bundle ${assetUrl}`))
 }
 
 function cleanup() {
@@ -77,6 +105,7 @@ async function main() {
     await probe('healthz', `http://127.0.0.1:${PORT}/healthz`)
     await probe('info', `http://127.0.0.1:${PORT}/info`)
     await probe('api persons', `http://127.0.0.1:${PORT}/api/persons`)
+    await probeFrontend(`http://127.0.0.1:${PORT}/`)
   } finally {
     cleanup()
   }
