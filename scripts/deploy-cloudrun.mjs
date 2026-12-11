@@ -90,6 +90,12 @@ spec:
               value: "${secret}"
             - name: TOKEN_TIME
               value: "1h"
+            # Cloud Run names a revision after the content of the spec: with an
+            # unchanged manifest a redeploy reuses the previous revision, and a
+            # failed one would be reported again without ever starting a new
+            # container. This value makes every apply a new revision.
+            - name: DEPLOYED_AT
+              value: "${new Date().toISOString()}"
           resources:
             limits:
               cpu: "1"

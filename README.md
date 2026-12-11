@@ -167,15 +167,16 @@ Two exercises of this part are about deploying to the internet (3.10, 3.11 and
 3.21) and one is about creating a MongoDB Atlas cluster (3.12).
 
 - **3.10 / 3.11 / 3.21**: the backend **is deployed** and verified at
-  <https://fso-part3-tvacdju5na-uc.a.run.app> (Google Cloud Run, with a real
-  MongoDB). The repository also ships a `Dockerfile`, a `docker-compose.yml`,
-  `railway.json` and `fly.toml` that run the backend with a database, which is
-  what the same deployment looks like on the providers the exercise names.
-  `docs/DEPLOYMENT.md` says exactly how the published one differs from the
-  literal statement of the exercise.
-- **3.12**: `server/mongo.js` is the command line tool the exercise asks for.
-  It expects the MongoDB Atlas connection string; `MONGODB_URI` can be used
-  instead of the password argument when the URI is already complete.
+  <https://fso-part3-tvacdju5na-uc.a.run.app> (Google Cloud Run, with a
+  MongoDB Atlas cluster as the database). The repository also ships a
+  `Dockerfile`, a `docker-compose.yml`, `railway.json` and `fly.toml` that run
+  the backend with a database, which is what the same deployment looks like on
+  the providers the exercise names. `docs/DEPLOYMENT.md` says exactly how the
+  published one differs from the literal statement of the exercise.
+- **3.12**: **done**. The MongoDB Atlas cluster exists and `server/mongo.js`
+  was run against it: it added an entry and listed it back. With
+  `MONGODB_URI` the password argument is not needed, so the tool can be
+  pointed at the cluster without writing the password in the shell.
 
 ### A note on the platform's own guidance on AI
 
