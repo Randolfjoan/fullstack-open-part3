@@ -3,21 +3,31 @@
 //   node mongo.js <password> <name> <number>   -> adds an entry
 //   node mongo.js <password>                   -> lists the entries
 //
+// With MONGODB_URI in the environment the password is not needed: the
+// connection string is used as it is, and the arguments are the name and the
+// number. That is the way to point the tool at a real Atlas cluster without
+// writing the password in the shell.
+//
 // The password is NEVER committed to the repository: it arrives in the
 // first argument and the URI is built in memory.
 import 'dotenv/config'
 
 import mongoose from 'mongoose'
 
-const [, , password, name, number] = process.argv
+const args = process.argv.slice(2)
+const hasUri = Boolean(process.env.MONGODB_URI)
+const [password, name, number] = hasUri ? [null, args[0], args[1]] : [args[0], args[1], args[2]]
 
-if (!password) {
+if (!password && !hasUri) {
   console.log('Usage: node mongo.js <password> [name] [number]')
+  console.log('   or: MONGODB_URI=<uri> node mongo.js [name] [number]')
   process.exit(1)
 }
 
 const user = process.env.MONGODB_USER || 'fullstackopen'
-const uri = `mongodb+srv://${user}:${password}@cluster0.mongodb.net/?retryWrites=true&w=majority`
+const uri =
+  process.env.MONGODB_URI ||
+  `mongodb+srv://${user}:${password}@cluster0.mongodb.net/?retryWrites=true&w=majority`
 
 mongoose.set('strictQuery', true)
 
