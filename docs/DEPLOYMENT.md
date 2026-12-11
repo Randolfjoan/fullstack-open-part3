@@ -114,3 +114,28 @@ It probes `/health`, `/info` (which counts the entries of the database),
 `/api/persons`, the served frontend and its bundle, and it runs a write cycle:
 it creates a person, reads it back and deletes it. It exits 0 only if every
 probe passes.
+
+### Redeploying, and switching to a cloud database
+
+The deployment is one command, and the same command switches the database:
+
+```bash
+node scripts/deploy-cloudrun.mjs --project proyecto-de-prueba-412015 --env-file <path>
+```
+
+The env file holds `MONGODB_URI` and `SECRET` and is read from disk: its values
+never reach the output (the manifest is always shown redacted) and the
+temporary manifest is deleted when the command ends. With `--dry-run` nothing
+is sent, the manifest is only printed for review.
+
+- With a `mongodb+srv://...` URI the service is deployed **without** the
+  MongoDB sidecar and uses the cloud database, which is what a MongoDB Atlas
+  cluster gives (exercise 3.12).
+- With a `mongodb://localhost:27017/...` URI the MongoDB sidecar of the same
+  revision is deployed, and the data is ephemeral.
+
+After deploying, the same proof is run against the public URL:
+
+```bash
+node scripts/verify-deployment.mjs https://fso-part3-tvacdju5na-uc.a.run.app
+```
